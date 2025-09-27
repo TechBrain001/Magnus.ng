@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>MAGNUS - Landing Page</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: url('background2 (2).jpg') no-repeat center center fixed;
+            background-size: cover;
+            margin: 0;
+        }
+       
+        input, textarea, button {
+            width: 100%;
+            margin-bottom: 12px;
+            padding: 8px;
+            border-radius: 4px;
+            border: 1px solid #fc7a00;
+            font-size: 1em;
+            background: #191919;
+            color: #fc7a00;
+        }
+        button {
+            background: #ff8902;
+            color: #f8eded;
+            border: none;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #ff8800;
+        }
+        .info-section {
+            background: #070707;
+            color: #fc7a00;
+            padding: 12px;
+            border-radius: 6px;
+            margin-bottom: 18px;
+        }
+        a {
+            color: #fc7a00;
+            text-decoration: underline;
+        }
+        .writeup-section {
+            background: #191919;
+            color: #fc7a00;
+            padding: 12px;
+            border-radius: 6px;
+            margin-bottom: 18px;
+        }
+        .image-preview {
+            margin-bottom: 12px;
+            text-align: center;
+        }
+        .image-preview img {
+            max-width: 100%;
+            max-height: 180px;
+            border-radius: 6px;
+        }
+    </style>
+</head>
+<body>
+    <div class="writeup-section">
+        <h1>Welcome to MAGNUS</h1>
+        <p>Join Magnus to EARN, LEARN, and discover new CAREER opportunities!</p>
+        <div class="info-section">
+            <strong>About Magnus:</strong><br>
+            <h3>Magnus is a digital marketplace designed to help you gain hot in demand skills and access powerful digital products like trading tools,signals,analytics,and courses. it gives you the freedom to either use these products for personal growth or resell them for profit. with flexible entry plans, instant earning opportunities, ans even global job offers, MAGNUS is your shortcut to learning,earning and building digital wealth.</h3>
+        </div>
+        <div class="writeup-section">
+            <h2>MAGNUS has three entry plans:/<h2>
+            <h3>
+                MAGNUS Business Plan - #28,500</h3>
+               <h3>MAGNUS Pro Plan - #17,500</h3>
+               <h3>MAGNUS Lite Plan - #11,000
+            </h3>
+            <h2>
+                <a href="entry plans.jpg" target="_blank">
+                    <img src="entry plans.jpg"alt="entry plan" style="max-width:100px; border-radius:4px;" />
+                </a>
+            </h2>
+            <h3>Choose a plan that suits you and start your journey with MAGNUS today!</h3>
+<div class="writeup-section">
+            <h2>MAGNUS Is Verified By The Government<h2>
+             <h2>
+                <a href="varified.jpgp" target="_blank">
+                    <img src="varified.jpg"alt="Verified" style="max-width:100px; border-radius:4px;" />
+                </a>
+            </h2>
+            <form id="signupForm">
+            <input type="text" id="fullname" placeholder="Full Name" required />
+            <input type="text" id="username" placeholder="Username" required />
+            <input type="password" id="password" placeholder="Password" required />
+            <textarea id="info" placeholder="Which package would you go for?"></textarea>
+            <button type="submit">Signup</button>
+        </form>
+        <div id="result"></div>
+    </div>
+    <div id="checkoutModal" style="display:none; position:fixed; top:0; left:0; width:100vw; height:100vh; background:rgba(0,0,0,0.7); z-index:1000;">
+        <div style="background:#020202; color:#ff7b00; max-width:350px; margin:60px auto; padding:24px; border-radius:8px; position:relative;">
+            <h2>Checkout</h2>
+            <form id="checkoutForm">
+                <div style="margin-bottom:16px;">
+                    <b>MAGNUS Business Plan</b> - ₦28,500
+                    <div style="display:flex; gap:20px; justify-content:center; margin-top:8px;">
+                        <button type="button" onclick="changeQty('business', -1)">-</button>
+                        <span id="qty-business" style="min-width:24px; text-align:center;">0</span>
+                        <button type="button" onclick="changeQty('business', 1)">+</button>
+                    </div>
+                </div>
+                <div style="margin-bottom:16px;">
+                    <b>MAGNUS Pro Plan</b> - ₦17,500
+                    <div style="display:flex; gap:20px; justify-content:center; margin-top:8px;">
+                        <button type="button" onclick="changeQty('pro', -1)">-</button>
+                        <span id="qty-pro" style="min-width:24px; text-align:center;">0</span>
+                        <button type="button" onclick="changeQty('pro', 1)">+</button>
+                    </div>
+                </div>
+                <div style="margin-bottom:16px;">
+                    <b>MAGNUS Lite Plan</b> - ₦11,000
+                    <div style="display:flex; gap:20px; justify-content:center; margin-top:8px;">
+                        <button type="button" onclick="changeQty('lite', -1)">-</button>
+                        <span id="qty-lite" style="min-width:24px; text-align:center;">0</span>
+                        <button type="button" onclick="changeQty('lite', 1)">+</button>
+                    </div>
+                </div>
+                <div style="margin-bottom:16px;">
+                    <b>Total: ₦<span id="checkout-total">0</span></b>
+                </div>
+                <button type="button" onclick="closeCheckout()">Close</button>
+                <button type="button" id="proceedCheckout">Checkout</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Payment Modal -->
+    <div id="paymentModal" style="display:none; position:fixed; top:0; left:0; width:100vw; height:100vh; background:rgba(0,0,0,0.7); z-index:1001;">
+        <div style="background:#000000; color:#ff7b00; max-width:350px; margin:60px auto; padding:24px; border-radius:8px; position:relative;">
+            <h2>Payment Details</h2>
+            <p><b>Bank Name:</b> Zenith Bank</p>
+            <p><b>Account Name:</b> NGOZI FLORENCE</p>
+            <p><b>Account Number:</b> 2375193864</p>
+            <p>After payment, upload your payment receipt below:</p>
+            <input type="file" id="receiptInput" accept="image/*" />
+            <div id="receiptPreview" style="margin:12px 0;"></div>
+            <button type="button" onclick="closePayment()">Cancel</button>
+            <button type="button" id="donePayment">Done</button>
+        </div>
+    </div>
+
+    <!-- Loading Modal -->
+    <div id="loadingModal" style="display:none; position:fixed; top:0; left:0; width:100vw; height:100vh; background:rgba(0,0,0,0.7); z-index:1002;">
+        <div style="background:#fff; color:#191919; max-width:200px; margin:120px auto; padding:24px; border-radius:8px; text-align:center;">
+            <img src="https://i.gifer.com/ZZ5H.gif" alt="Loading..." style="width:64px; height:64px;" />
+            <p>Processing...</p>
+        </div>
+    </div>
+    <script>
+        // Receipt preview logic
+        document.getElementById('receiptInput').addEventListener('change', function(e) {
+            const preview = document.getElementById('receiptPreview');
+            preview.innerHTML = '';
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(evt) {
+                    const img = document.createElement('img');
+                    img.src = evt.target.result;
+                    img.style.maxWidth = '100%';
+                    img.style.maxHeight = '120px';
+                    preview.appendChild(img);
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
+        // Checkout quantities and prices
+        const prices = { business: 28500, pro: 17500, lite: 11000 };
+        const quantities = { business: 0, pro: 0, lite: 0 };
+
+        function changeQty(plan, delta) {
+            quantities[plan] = Math.max(0, quantities[plan] + delta);
+            document.getElementById('qty-' + plan).textContent = quantities[plan];
+            updateTotal();
+        }
+
+        function updateTotal() {
+            const total = (quantities.business * prices.business) +
+                          (quantities.pro * prices.pro) +
+                          (quantities.lite * prices.lite);
+            document.getElementById('checkout-total').textContent = total;
+        }
+
+        function closeCheckout() {
+            document.getElementById('checkoutModal').style.display = 'none';
+        }
+
+        function closePayment() {
+            document.getElementById('paymentModal').style.display = 'none';
+        }
+
+        document.getElementById('signupForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            document.getElementById('checkoutModal').style.display = 'block';
+        });
+
+        document.getElementById('proceedCheckout').addEventListener('click', function() {
+            document.getElementById('checkoutModal').style.display = 'none';
+            document.getElementById('paymentModal').style.display = 'block';
+        });
+
+        document.getElementById('donePayment').addEventListener('click', function() {
+            document.getElementById('paymentModal').style.display = 'none';
+            document.getElementById('loadingModal').style.display = 'block';
+            setTimeout(function() {
+                document.getElementById('loadingModal').style.display = 'none';
+                alert('Thank you! Your payment is being processed.');
+            }, 3000);
+        });
+
+        document.getElementById('checkoutForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            // Optionally handle purchase logic here
+        });
+    </script>
+</body>
+</html>
